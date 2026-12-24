@@ -1,0 +1,7 @@
+---
+- name: Configure GreenGrid EC2 server
+  hosts: greengrid
+  become: true
+
+  roles:
+    - server_setup
