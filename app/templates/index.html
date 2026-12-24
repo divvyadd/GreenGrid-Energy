@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251d">
+  <title>GreenGrid Energy | Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="GreenGrid Energy home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">GreenGrid<span> Energy</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="/">Operations</a>
+      <a class="nav-link" href="#facilities">Facilities</a>
+      <a class="nav-link" href="#generation">Generation</a>
+    </nav>
+    <div class="topbar-meta">
+      <span class="live-label"><span class="live-dot"></span> LIVE OPERATIONS</span>
+      <span class="version-badge" aria-label="Application version {{ version }}">APP {{ version }}</span>
+    </div>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">TAMIL NADU / INDIA <span class="eyebrow-rule"></span> CONTROL ROOM</p>
+        <h1>Solar operations</h1>
+        <p class="page-subtitle">Fleet performance and facility health at a glance.</p>
+      </div>
+      <div class="health-pill" id="health-indicator" role="status" aria-live="polite">
+        <span class="health-dot"></span><span class="health-label">Checking app health</span>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="Fleet summary">
+      <article class="summary-card summary-facilities">
+        <div class="summary-top"><span class="summary-label">TOTAL FACILITIES</span><span class="summary-icon icon-sites" aria-hidden="true">⌂</span></div>
+        <div class="summary-value" id="total-facilities">--</div>
+        <div class="summary-foot"><span class="foot-dot green-dot"></span> Across the fleet</div>
+      </article>
+      <article class="summary-card summary-generation">
+        <div class="summary-top"><span class="summary-label">CURRENT GENERATION</span><span class="summary-icon icon-power" aria-hidden="true">ϟ</span></div>
+        <div class="summary-value"><span id="total-generation">--</span><span class="value-unit">kW</span></div>
+        <div class="summary-foot"><span class="foot-dot green-dot"></span> Live fleet output</div>
+      </article>
+      <article class="summary-card summary-offline">
+        <div class="summary-top"><span class="summary-label">OFFLINE FACILITIES</span><span class="summary-icon icon-alert" aria-hidden="true">!</span></div>
+        <div class="summary-value" id="offline-facilities">--</div>
+        <div class="summary-foot"><span class="foot-dot red-dot"></span> Requires attention</div>
+      </article>
+      <article class="summary-card summary-capacity">
+        <div class="summary-top"><span class="summary-label">FLEET TARGET</span><span class="summary-icon icon-target" aria-hidden="true">◎</span></div>
+        <div class="summary-value"><span id="fleet-target">--</span><span class="value-unit">kW</span></div>
+        <div class="summary-foot"><span class="foot-dot yellow-dot"></span> Combined rated output</div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel facilities-panel" id="facilities">
+        <div class="panel-heading">
+          <div><p class="section-kicker">FLEET OVERVIEW</p><h2>Facility status</h2></div>
+          <span class="facility-count" id="facility-count">3 SITES</span>
+        </div>
+        <div class="facility-list" id="facility-list" aria-live="polite">
+          <div class="loading-state">Loading facility telemetry<span class="loading-pulse">...</span></div>
+        </div>
+      </section>
+
+      <section class="panel generation-panel" id="generation">
+        <div class="panel-heading">
+          <div><p class="section-kicker">OUTPUT BY SITE</p><h2>Generation mix</h2></div>
+          <span class="chart-unit">kW</span>
+        </div>
+        <div class="chart-summary"><span class="chart-total" id="chart-total">--</span><span class="chart-total-unit">kW total output</span></div>
+        <div class="chart" id="generation-chart" role="img" aria-label="Generation by facility">
+          <div class="chart-gridline"><span>500</span></div>
+          <div class="chart-gridline"><span>250</span></div>
+          <div class="chart-gridline"><span>0</span></div>
+          <div class="chart-bars" id="chart-bars"></div>
+        </div>
+        <div class="chart-legend"><span><i class="legend-dot actual-dot"></i> Current output</span><span><i class="legend-dot target-dot"></i> Target capacity</span></div>
+        <div class="chart-note"><span class="note-icon">i</span><span>Output compared against each facility's target capacity.</span></div>
+      </section>
+    </section>
+    <footer class="page-footer"><span>GREENGRID ENERGY <span class="footer-separator">/</span> OPERATIONS PORTAL</span><span>Telemetry snapshot <span id="updated-at">--</span></span></footer>
+  </main>
+</body>
+</html>
